@@ -97,9 +97,10 @@ jobs:
       - name: Postgres on the runner
         if: matrix.db == 'runner'
         id: postgres
-        uses: ikalnytskyi/action-setup-postgres@v6
+        uses: ikalnytskyi/action-setup-postgres@v9
         with:
           database: auto_apply_ci_test
+          postgres-version: "17"
 
       - name: Setup (Docker database)
         if: matrix.db == 'docker'
