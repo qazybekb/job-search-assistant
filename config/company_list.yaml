@@ -1,0 +1,211 @@
+# Starter lists of companies, by field, for:
+#     uv run scripts/companies.py suggest [FIELD] [--add]
+#
+# Every company here was read on the date in "checked" with this project's
+# own reader, and had the number of open jobs in "jobs" then. (Pinpoint and
+# Oracle entries were confirmed with one request each; for Oracle, "jobs" is
+# the total the site reports.) "places" are the
+# countries where most of those jobs were (US, GB for the UK, DE, CA).
+# Mostly employers with jobs on site; a few work mostly remotely.
+# No staffing agencies: each company posts its own jobs.
+#
+# "board" is the name the company uses on its hiring system ("system"), the
+# same as in companies.yaml. No entry uses Workday: the Workday sites tried
+# refused this reader at some hours (HTTP 429, "checking your browser"), so a
+# student would often see a failure. Capital One (finance) answered every time
+# on 2026-12-16, with about 2,080 jobs, but one read takes about two and a half
+# minutes, and every search would read it again. It is left out so that
+# "suggest finance --add" does not slow every search without saying so. To add
+# it yourself, knowing that:
+#     uv run scripts/companies.py add "https://capitalone.wd12.myworkdayjobs.com/Capital_One"
+# Keep it to three Workday entries a field at most.
+#
+# Check that every entry still works (slow; reads every board once):
+#     uv run scripts/companies.py suggest --check
+# Remove or replace entries it reports as dead, and update jobs and checked.
+
+fields:
+  technology: "Technology: software and internet companies"
+  data: "Data and AI"
+  finance: "Finance and banking, including trading firms"
+  consulting: "Accounting, consulting and business services"
+  healthcare: "Healthcare: clinics, health insurance and health services"
+  marketing: "Marketing, media and publishing"
+  education: "Education and nonprofits"
+  engineering: "Engineering and manufacturing: aerospace, hardware, robotics"
+  retail: "Retail, food and hospitality"
+  science: "Science and biotech: labs and research"
+  public: "Public sector, policy research and energy"
+
+companies:
+  # Technology: software and internet companies
+  - {name: Stripe, system: greenhouse, board: stripe, fields: [technology], places: [US], jobs: 737, checked: 2026-12-16}
+  - {name: Datadog, system: greenhouse, board: datadog, fields: [technology], places: [US], jobs: 400, checked: 2026-12-16}
+  - {name: MongoDB, system: greenhouse, board: mongodb, fields: [technology], places: [US], jobs: 450, checked: 2026-12-16}
+  - {name: Pinterest, system: greenhouse, board: pinterest, fields: [technology], places: [US], jobs: 132, checked: 2026-12-16}
+  - {name: Reddit, system: greenhouse, board: reddit, fields: [technology], places: [US], jobs: 180, checked: 2026-12-16}
+  - {name: Figma, system: greenhouse, board: figma, fields: [technology], places: [US, GB], jobs: 154, checked: 2026-12-16}
+  - {name: Discord, system: greenhouse, board: discord, fields: [technology], places: [US], jobs: 25, checked: 2026-12-16}
+  - {name: Lyft, system: greenhouse, board: lyft, fields: [technology], places: [US, CA], jobs: 144, checked: 2026-12-16}
+  - {name: Roblox, system: greenhouse, board: roblox, fields: [technology], places: [US], jobs: 255, checked: 2026-12-16}
+  - {name: Squarespace, system: greenhouse, board: squarespace, fields: [technology], places: [US], jobs: 24, checked: 2026-12-16}
+  - {name: Toast, system: greenhouse, board: toast, fields: [technology], places: [US], jobs: 305, checked: 2026-12-16}
+  - {name: Asana, system: greenhouse, board: asana, fields: [technology], places: [US, CA], jobs: 119, checked: 2026-12-16}
+  - {name: Okta, system: greenhouse, board: okta, fields: [technology], places: [US, CA], jobs: 338, checked: 2026-12-16}
+  - {name: Palantir, system: lever, board: palantir, fields: [technology], places: [US, GB], jobs: 312, checked: 2026-12-16}
+
+  # Data and AI
+  - {name: Databricks, system: greenhouse, board: databricks, fields: [data], places: [US], jobs: 777, checked: 2026-12-16}
+  - {name: 'Scale AI', system: greenhouse, board: scaleai, fields: [data], places: [US], jobs: 162, checked: 2026-12-16}
+  - {name: Anthropic, system: greenhouse, board: anthropic, fields: [data], places: [US], jobs: 720, checked: 2026-12-16}
+  - {name: OpenAI, system: ashby, board: openai, fields: [data], places: [US], jobs: 899, checked: 2026-12-16}
+  - {name: Cohere, system: ashby, board: cohere, fields: [data], places: [CA, US, GB], jobs: 127, checked: 2026-12-16}
+  - {name: Perplexity, system: ashby, board: perplexity, fields: [data], places: [US], jobs: 146, checked: 2026-12-16}
+  - {name: 'Hugging Face', system: workable, board: huggingface, fields: [data], places: [US], jobs: 7, checked: 2026-12-16}
+  - {name: Fivetran, system: greenhouse, board: fivetran, fields: [data], places: [US], jobs: 174, checked: 2026-12-16}
+  - {name: Elastic, system: greenhouse, board: elastic, fields: [data], places: [US, CA], jobs: 310, checked: 2026-12-16}
+  - {name: Snowflake, system: ashby, board: snowflake, fields: [data], places: [US], jobs: 406, checked: 2026-12-16}
+  - {name: Hex, system: ashby, board: hex, fields: [data], places: [US], jobs: 41, checked: 2026-12-16}
+  - {name: Labelbox, system: greenhouse, board: labelbox, fields: [data], places: [US], jobs: 15, checked: 2026-12-16}
+  - {name: 'Together AI', system: greenhouse, board: togetherai, fields: [data], places: [US], jobs: 81, checked: 2026-12-16}
+  - {name: Glean, system: greenhouse, board: gleanwork, fields: [data], places: [US], jobs: 108, checked: 2026-12-16}
+
+  # Finance and banking, including trading firms
+  - {name: Robinhood, system: greenhouse, board: robinhood, fields: [finance], places: [US], jobs: 212, checked: 2026-12-16}
+  - {name: SoFi, system: greenhouse, board: sofi, fields: [finance], places: [US], jobs: 64, checked: 2026-12-16}
+  - {name: Chime, system: greenhouse, board: chime, fields: [finance], places: [US], jobs: 77, checked: 2026-12-16}
+  - {name: Brex, system: greenhouse, board: brex, fields: [finance], places: [US, CA], jobs: 274, checked: 2026-12-16}
+  - {name: Ramp, system: ashby, board: ramp, fields: [finance], places: [US], jobs: 185, checked: 2026-12-16}
+  - {name: Point72, system: greenhouse, board: point72, fields: [finance], places: [US], jobs: 198, checked: 2026-12-16}
+  - {name: Monzo, system: greenhouse, board: monzo, fields: [finance], places: [GB], jobs: 63, checked: 2026-12-16}
+  - {name: N26, system: greenhouse, board: n26, fields: [finance], places: [DE], jobs: 24, checked: 2026-12-16}
+  - {name: Wealthsimple, system: ashby, board: wealthsimple, fields: [finance], places: [CA], jobs: 20, checked: 2026-12-16}
+  - {name: Betterment, system: greenhouse, board: betterment, fields: [finance], places: [US], jobs: 19, checked: 2026-12-16}
+  - {name: 'IMC Trading', system: greenhouse, board: imc, fields: [finance], places: [US], jobs: 138, checked: 2026-12-16}
+  - {name: 'Akuna Capital', system: greenhouse, board: akunacapital, fields: [finance], places: [US], jobs: 31, checked: 2026-12-16}
+  - {name: Optiver, system: greenhouse, board: optiverus, fields: [finance], places: [US], jobs: 132, checked: 2026-12-16}
+  - {name: 'Hudson River Trading', system: greenhouse, board: wehrtyou, fields: [finance], places: [US, GB], jobs: 81, checked: 2026-12-16}
+  - {name: DRW, system: greenhouse, board: drweng, fields: [finance], places: [US, GB], jobs: 143, checked: 2026-12-16}
+
+  # Accounting, consulting and business services
+  - {name: 'Brattle Group', system: greenhouse, board: thebrattlegroup, fields: [consulting], places: [US], jobs: 43, checked: 2026-12-16}
+  - {name: Pariveda, system: ashby, board: pariveda, fields: [consulting], places: [US], jobs: 20, checked: 2026-12-16}
+  - {name: AlphaSights, system: greenhouse, board: alphasights, fields: [consulting], places: [US, GB], jobs: 68, checked: 2026-12-16}
+  - {name: Guidepoint, system: greenhouse, board: guidepoint, fields: [consulting], places: [US], jobs: 110, checked: 2026-12-16}
+  - {name: 'Third Bridge', system: greenhouse, board: thirdbridge, fields: [consulting], places: [GB, US], jobs: 142, checked: 2026-12-16}
+  - {name: Teneo, system: greenhouse, board: teneo, fields: [consulting], places: [US, GB], jobs: 50, checked: 2026-12-16}
+  - {name: Accordion, system: greenhouse, board: accordion, fields: [consulting], places: [US, GB], jobs: 51, checked: 2026-12-16}
+  - {name: FloQast, system: lever, board: floqast, fields: [consulting], places: [US, GB], jobs: 41, checked: 2026-12-16}
+  - {name: Gusto, system: greenhouse, board: gusto, fields: [consulting], places: [US], jobs: 89, checked: 2026-12-16}
+  - {name: Bill.com, system: greenhouse, board: billcom, fields: [consulting], places: [US], jobs: 43, checked: 2026-12-16}
+  - {name: Justworks, system: greenhouse, board: justworks, fields: [consulting], places: [US], jobs: 91, checked: 2026-12-16}
+  - {name: 'Coleman Research', system: greenhouse, board: colemanresearch, fields: [consulting], places: [US, GB], jobs: 11, checked: 2026-12-16}
+  - {name: Davies, system: pinpoint, board: davies, fields: [consulting], places: [GB, US], jobs: 272, checked: 2026-12-16}
+
+  # Healthcare: clinics, health insurance and health services
+  - {name: 'One Medical', system: greenhouse, board: onemedical, fields: [healthcare], places: [US], jobs: 294, checked: 2026-12-16}
+  - {name: 'Oscar Health', system: greenhouse, board: oscar, fields: [healthcare], places: [US], jobs: 165, checked: 2026-12-16}
+  - {name: Zocdoc, system: greenhouse, board: zocdoc, fields: [healthcare], places: [US], jobs: 63, checked: 2026-12-16}
+  - {name: 'Komodo Health', system: greenhouse, board: komodohealth, fields: [healthcare], places: [US], jobs: 17, checked: 2026-12-16}
+  - {name: Ro, system: lever, board: ro, fields: [healthcare], places: [US], jobs: 54, checked: 2026-12-16}
+  - {name: 'Garner Health', system: greenhouse, board: garnerhealth, fields: [healthcare], places: [US], jobs: 54, checked: 2026-12-16}
+  - {name: Commure, system: ashby, board: commure, fields: [healthcare], places: [US], jobs: 71, checked: 2026-12-16}
+  - {name: Abridge, system: ashby, board: abridge, fields: [healthcare], places: [US], jobs: 35, checked: 2026-12-16}
+  - {name: Headway, system: ashby, board: headway, fields: [healthcare], places: [US], jobs: 70, checked: 2026-12-16}
+  - {name: 'Hinge Health', system: ashby, board: hinge-health, fields: [healthcare], places: [US], jobs: 78, checked: 2026-12-16}
+  - {name: Natera, system: greenhouse, board: natera, fields: [healthcare, science], places: [US], jobs: 200, checked: 2026-12-16}
+  - {name: UW Health, system: oracle, board: eimy.fa.us6.oraclecloud.com/CX_1, fields: [healthcare], places: [US], jobs: 945, checked: 2026-12-16}
+  - {name: Encompass Health, system: oracle, board: ibwsjb.fa.ocs.oraclecloud.com/CX_1, fields: [healthcare], places: [US], jobs: 2308, checked: 2026-12-16}
+  - {name: Aspire Allergy & Sinus, system: pinpoint, board: aspireallergy, fields: [healthcare], places: [US], jobs: 39, checked: 2026-12-16}
+  - {name: Innovetive Petcare, system: pinpoint, board: innovetivepetcare, fields: [healthcare], places: [US], jobs: 167, checked: 2026-12-16}
+
+  # Marketing, media and publishing
+  - {name: 'Vox Media', system: greenhouse, board: voxmedia, fields: [marketing], places: [US], jobs: 23, checked: 2026-12-16}
+  - {name: BuzzFeed, system: greenhouse, board: buzzfeed, fields: [marketing], places: [US], jobs: 5, checked: 2026-12-16}
+  - {name: Axios, system: greenhouse, board: axios, fields: [marketing], places: [US], jobs: 40, checked: 2026-12-16}
+  - {name: 'The New York Times', system: greenhouse, board: thenewyorktimes, fields: [marketing], places: [US], jobs: 121, checked: 2026-12-16}
+  - {name: HubSpot, system: greenhouse, board: hubspotjobs, fields: [marketing], places: [US], jobs: 35, checked: 2026-12-16}
+  - {name: Klaviyo, system: greenhouse, board: klaviyo, fields: [marketing], places: [US], jobs: 132, checked: 2026-12-16}
+  - {name: 'Sprout Social', system: greenhouse, board: sproutsocial, fields: [marketing], places: [US], jobs: 24, checked: 2026-12-16}
+  - {name: Nextdoor, system: greenhouse, board: nextdoor, fields: [marketing], places: [US], jobs: 26, checked: 2026-12-16}
+  - {name: VaynerMedia, system: greenhouse, board: vaynermedia, fields: [marketing], places: [US], jobs: 85, checked: 2026-12-16}
+  - {name: 'R/GA', system: greenhouse, board: rga, fields: [marketing], places: [US, GB], jobs: 15, checked: 2026-12-16}
+  - {name: BDG, system: lever, board: BDG, fields: [marketing], places: [US], jobs: 8, checked: 2026-12-16}
+  - {name: Huge, system: greenhouse, board: hugeinc, fields: [marketing], places: [US], jobs: 15, checked: 2026-12-16}
+
+  # Education and nonprofits
+  - {name: 'Khan Academy', system: greenhouse, board: khanacademy, fields: [education], places: [US, CA], jobs: 5, checked: 2026-12-16}
+  - {name: Coursera, system: greenhouse, board: coursera, fields: [education], places: [US], jobs: 15, checked: 2026-12-16}
+  - {name: Duolingo, system: greenhouse, board: duolingo, fields: [education], places: [US], jobs: 60, checked: 2026-12-16}
+  - {name: Mozilla, system: greenhouse, board: mozilla, fields: [education], places: [DE, CA, US], jobs: 158, checked: 2026-12-16}
+  - {name: 'Code for America', system: greenhouse, board: codeforamerica, fields: [education, public], places: [US], jobs: 9, checked: 2026-12-16}
+  - {name: GiveDirectly, system: greenhouse, board: givedirectly, fields: [education], places: [US], jobs: 25, checked: 2026-12-16}
+  - {name: Acumen, system: greenhouse, board: acumen, fields: [education], places: [US], jobs: 12, checked: 2026-12-16}
+  - {name: Handshake, system: ashby, board: handshake, fields: [education], places: [US], jobs: 74, checked: 2026-12-16}
+  - {name: Amplify, system: ashby, board: amplify, fields: [education], places: [US], jobs: 12, checked: 2026-12-16}
+  - {name: Quizlet, system: ashby, board: quizlet-inc, fields: [education], places: [US], jobs: 11, checked: 2026-12-16}
+  - {name: 'Mastery Charter Schools', system: lever, board: masterycharter, fields: [education], places: [US], jobs: 89, checked: 2026-12-16}
+  - {name: 'KIPP SoCal', system: lever, board: kippsocal, fields: [education], places: [US], jobs: 31, checked: 2026-12-16}
+  - {name: New York Public Library, system: pinpoint, board: nypl, fields: [education, public], places: [US], jobs: 14, checked: 2026-12-16}
+
+  # Engineering and manufacturing: aerospace, hardware, robotics
+  - {name: Anduril, system: greenhouse, board: andurilindustries, fields: [engineering], places: [US], jobs: 2625, checked: 2026-12-16}
+  - {name: SpaceX, system: greenhouse, board: spacex, fields: [engineering], places: [US], jobs: 3544, checked: 2026-12-16}
+  - {name: 'Relativity Space', system: greenhouse, board: relativity, fields: [engineering], places: [US], jobs: 354, checked: 2026-12-16}
+  - {name: 'Rocket Lab', system: greenhouse, board: rocketlab, fields: [engineering], places: [US], jobs: 567, checked: 2026-12-16}
+  - {name: Zipline, system: greenhouse, board: flyzipline, fields: [engineering], places: [US], jobs: 276, checked: 2026-12-16}
+  - {name: Saronic, system: ashby, board: saronic, fields: [engineering], places: [US], jobs: 317, checked: 2026-12-16}
+  - {name: Formlabs, system: greenhouse, board: formlabs, fields: [engineering], places: [US], jobs: 277, checked: 2026-12-16}
+  - {name: 'Varda Space', system: greenhouse, board: vardaspace, fields: [engineering], places: [US], jobs: 118, checked: 2026-12-16}
+  - {name: Astranis, system: greenhouse, board: astranis, fields: [engineering], places: [US], jobs: 161, checked: 2026-12-16}
+  - {name: 'Redwood Materials', system: greenhouse, board: redwoodmaterials, fields: [engineering], places: [US], jobs: 91, checked: 2026-12-16}
+  - {name: Divergent, system: greenhouse, board: divergent, fields: [engineering], places: [US], jobs: 150, checked: 2026-12-16}
+  - {name: 'Ursa Major', system: greenhouse, board: ursamajor, fields: [engineering], places: [US], jobs: 126, checked: 2026-12-16}
+  - {name: 'Isar Aerospace', system: greenhouse, board: isaraerospace, fields: [engineering], places: [DE], jobs: 152, checked: 2026-12-16}
+  - {name: Pacific Seafood, system: pinpoint, board: pacificseafood, fields: [engineering], places: [US], jobs: 126, checked: 2026-12-16}
+  - {name: ICU Medical, system: oracle, board: eduu.fa.us2.oraclecloud.com/CX_1, fields: [engineering], places: [US], jobs: 106, checked: 2026-12-16}
+
+  # Retail, food and hospitality
+  - {name: Sweetgreen, system: greenhouse, board: sweetgreen, fields: [retail], places: [US], jobs: 62, checked: 2026-12-16}
+  - {name: Faire, system: greenhouse, board: faire, fields: [retail], places: [US, CA], jobs: 70, checked: 2026-12-16}
+  - {name: 'Rent the Runway', system: greenhouse, board: renttherunway, fields: [retail], places: [US], jobs: 26, checked: 2026-12-16}
+  - {name: Mejuri, system: greenhouse, board: mejuri, fields: [retail], places: [US, CA], jobs: 156, checked: 2026-12-16}
+  - {name: Everlane, system: greenhouse, board: everlane, fields: [retail], places: [US], jobs: 25, checked: 2026-12-16}
+  - {name: Quince, system: greenhouse, board: quince, fields: [retail], places: [US, GB], jobs: 144, checked: 2026-12-16}
+  - {name: 'Blue Bottle Coffee', system: lever, board: bluebottlecoffee, fields: [retail], places: [US], jobs: 54, checked: 2026-12-16}
+  - {name: Gopuff, system: lever, board: gopuff, fields: [retail], places: [US], jobs: 760, checked: 2026-12-16}
+  - {name: HelloFresh, system: greenhouse, board: hellofresh, fields: [retail], places: [US, DE, CA], jobs: 342, checked: 2026-12-16}
+  - {name: Deliveroo, system: greenhouse, board: deliveroo, fields: [retail], places: [GB], jobs: 187, checked: 2026-12-16}
+  - {name: Away, system: ashby, board: away, fields: [retail], places: [US], jobs: 13, checked: 2026-12-16}
+  - {name: Dig, system: greenhouse, board: digrestaurants, fields: [retail], places: [US], jobs: 52, checked: 2026-12-16}
+  - {name: Lush, system: greenhouse, board: lush, fields: [retail], places: [US, CA], jobs: 47, checked: 2026-12-16}
+  - {name: Sally Beauty, system: oracle, board: eigx.fa.us6.oraclecloud.com/CX_13, fields: [retail], places: [US, CA], jobs: 3101, checked: 2026-12-16}
+  - {name: Herr's, system: pinpoint, board: herrs, fields: [retail], places: [US], jobs: 27, checked: 2026-12-16}
+
+  # Science and biotech: labs and research
+  - {name: 'Ginkgo Bioworks', system: greenhouse, board: ginkgobioworks, fields: [science], places: [US], jobs: 16, checked: 2026-12-16}
+  - {name: Recursion, system: greenhouse, board: recursionpharmaceuticals, fields: [science], places: [US], jobs: 28, checked: 2026-12-16}
+  - {name: Freenome, system: greenhouse, board: freenome, fields: [science], places: [US], jobs: 26, checked: 2026-12-16}
+  - {name: 'Altos Labs', system: greenhouse, board: altoslabs, fields: [science], places: [US], jobs: 13, checked: 2026-12-16}
+  - {name: 'Generate Biomedicines', system: greenhouse, board: generatebiomedicines, fields: [science], places: [US], jobs: 13, checked: 2026-12-16}
+  - {name: 'Twist Bioscience', system: greenhouse, board: twistbioscience, fields: [science], places: [US], jobs: 67, checked: 2026-12-16}
+  - {name: 'Arcadia Science', system: greenhouse, board: arcadiascience, fields: [science], places: [US], jobs: 10, checked: 2026-12-16}
+  - {name: AbCellera, system: greenhouse, board: abcellera, fields: [science], places: [CA, US], jobs: 36, checked: 2026-12-16}
+  - {name: 'Lila Sciences', system: greenhouse, board: lilasciences, fields: [science], places: [US], jobs: 97, checked: 2026-12-16}
+  - {name: 'Isomorphic Labs', system: greenhouse, board: isomorphiclabs, fields: [science], places: [GB, US], jobs: 39, checked: 2026-12-16}
+  - {name: 'Ultima Genomics', system: greenhouse, board: ultimagenomics, fields: [science], places: [US], jobs: 21, checked: 2026-12-16}
+  - {name: 'Element Biosciences', system: greenhouse, board: elementbiosciences, fields: [science], places: [US], jobs: 9, checked: 2026-12-16}
+
+  # Public sector, policy research and energy
+  - {name: 'Fervo Energy', system: greenhouse, board: fervoenergy, fields: [public], places: [US], jobs: 63, checked: 2026-12-16}
+  - {name: 'Kairos Power', system: greenhouse, board: kairospower, fields: [public], places: [US], jobs: 87, checked: 2026-12-16}
+  - {name: 'Pacific Fusion', system: greenhouse, board: pacificfusion, fields: [public], places: [US], jobs: 46, checked: 2026-12-16}
+  - {name: 'Commonwealth Fusion Systems', system: lever, board: cfsenergy, fields: [public], places: [US], jobs: 144, checked: 2026-12-16}
+  - {name: Helion, system: ashby, board: helion, fields: [public], places: [US], jobs: 59, checked: 2026-12-16}
+  - {name: TerraPower, system: greenhouse, board: terrapowerllc, fields: [public], places: [US], jobs: 98, checked: 2026-12-16}
+  - {name: 'Electric Hydrogen', system: greenhouse, board: eh2, fields: [public], places: [US], jobs: 14, checked: 2026-12-16}
+  - {name: 'Octopus Energy', system: lever, board: octoenergy, fields: [public], places: [GB, DE], jobs: 163, checked: 2026-12-16}
+  - {name: 1KOMMA5, system: personio, board: {slug: 1komma5grad, domain: personio.de}, fields: [public], places: [DE], jobs: 337, checked: 2026-12-16}
+  - {name: 'Nava PBC', system: greenhouse, board: navapbc, fields: [public], places: [US], jobs: 22, checked: 2026-12-16}
+  - {name: Raft, system: greenhouse, board: raft, fields: [public], places: [US], jobs: 27, checked: 2026-12-16}
+  - {name: Oddball, system: greenhouse, board: oddball, fields: [public], places: [US], jobs: 18, checked: 2026-12-16}

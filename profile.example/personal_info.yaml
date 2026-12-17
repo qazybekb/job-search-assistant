@@ -1,0 +1,24 @@
+# Your details for application forms (profile/personal_info.yaml, never shared).
+# The apply tool uses these word for word. A key left empty is "unset": the
+# tool will not prepare a form that needs it. Nothing here is guessed.
+first_name:
+last_name:
+legal_first_name:        # only if different from first_name
+legal_last_name:         # only if different from last_name
+preferred_name:
+pronouns:
+name_pronunciation:
+email:
+phone:
+country:                 # e.g. United States
+work_address:            # city and state you would work from
+linkedin_url:
+github_url:
+portfolio_url:
+website_url:
+current_employer:
+current_title:
+university:
+degree:
+graduation_year:
+gpa:

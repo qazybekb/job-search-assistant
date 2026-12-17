@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Your profile: search settings, resumes and answers. Never commit or share it.
+/profile/
+# Older places of personal files
+config/personal_info.yaml
+config/screening_answers.yaml
+/resumes/
+
+# Streamlit secrets (contains dashboard password)
+.streamlit/secrets.toml
+
+# Trained models (too large for git)
+models/
+
+# Application logs and screenshots
+logs/
+
+# Browser automation profile
+.chrome-cdp-profile/
+
+# Exported application data (contains PII)
+applications.csv
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# TypeScript incremental build state
+*.tsbuildinfo
+
+# Apply tool: answers you gave to new questions, and proof of each application
+config/learned_answers.yaml
+proof/
+
+# Clean copies made by scripts/make_shareable_copy.py
+/shareable-copy/

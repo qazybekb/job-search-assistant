@@ -1,0 +1,43 @@
+# PII -- loaded from env vars at runtime
+config/personal_info.yaml
+config/screening_answers.yaml
+profile/personal_info.yaml
+profile/screening_answers.yaml
+profile/learned_answers.yaml
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Python artifacts
+__pycache__
+*.py[cod]
+*.egg-info
+.venv/
+dist/
+build/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Knowledge base (not needed at runtime)
+knowledge_base/
+
+# Local client (not deployed to Railway)
+local/
+
+# Tests
+tests/
+
+# Apply tool (local only)
+config/learned_answers.yaml
+proof/

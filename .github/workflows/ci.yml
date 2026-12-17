@@ -1,0 +1,174 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: auto_apply_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      # 3.11 is the worker image's Python (.python-version says 3.12 for
+      # everyone else). The tests call .venv directly: `uv run` would see
+      # .python-version and rebuild the environment with 3.12.
+      - run: uv sync --frozen --python 3.11
+      - name: Tests without a database (db tests are skipped)
+        run: .venv/bin/python -m pytest -q
+      - name: Tests with a throwaway database
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/auto_apply_test
+        run: .venv/bin/python -m pytest -q
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+      - run: npm audit --omit=dev --audit-level=high
+
+  # A new classmate on each system: a fresh checkout with no profile/, no
+  # .env and no Python of its own, set up with the README's commands only.
+  classmate-setup:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            db: docker
+          - os: windows-latest
+            db: runner
+          - os: macos-latest
+            db: runner
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      # Use only Python that uv downloads, like a computer without Python.
+      UV_PYTHON_PREFERENCE: only-managed
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      # Windows and macOS runners cannot run Linux containers, so they use a
+      # Postgres installed on the runner (user postgres, password postgres).
+      - name: Postgres on the runner
+        if: matrix.db == 'runner'
+        id: postgres
+        uses: ikalnytskyi/action-setup-postgres@v6
+        with:
+          database: auto_apply_ci_test
+
+      - name: Setup (Docker database)
+        if: matrix.db == 'docker'
+        run: uv run scripts/setup.py --db docker
+      - name: Setup (runner database)
+        if: matrix.db == 'runner'
+        run: uv run scripts/setup.py --database-url postgresql://postgres:postgres@localhost:5432/auto_apply
+
+      - name: Remember the files setup made
+        run: |
+          snapshot() {
+            uv run python - <<'PY'
+          import hashlib, pathlib
+          files = [pathlib.Path(".env"), pathlib.Path("web/.env.local"), pathlib.Path("uv.lock")]
+          files += sorted(pathlib.Path("profile").rglob("*"))
+          for p in files:
+              if p.is_file():
+                  print(p.as_posix(), hashlib.sha256(p.read_bytes()).hexdigest())
+          PY
+            git status --porcelain
+          }
+          snapshot > "$RUNNER_TEMP/first.txt"
+          cat "$RUNNER_TEMP/first.txt"
+          test -s "$RUNNER_TEMP/first.txt"
+
+      - name: Setup again changes nothing
+        run: |
+          if [ "${{ matrix.db }}" = docker ]; then
+            uv run scripts/setup.py --db docker
+          else
+            uv run scripts/setup.py --database-url postgresql://postgres:postgres@localhost:5432/auto_apply
+          fi
+          uv run python - <<'PY' > "$RUNNER_TEMP/second.txt"
+          import hashlib, pathlib
+          files = [pathlib.Path(".env"), pathlib.Path("web/.env.local"), pathlib.Path("uv.lock")]
+          files += sorted(pathlib.Path("profile").rglob("*"))
+          for p in files:
+              if p.is_file():
+                  print(p.as_posix(), hashlib.sha256(p.read_bytes()).hexdigest())
+          PY
+          git status --porcelain >> "$RUNNER_TEMP/second.txt"
+          diff "$RUNNER_TEMP/first.txt" "$RUNNER_TEMP/second.txt"
+          uv sync --frozen --check
+
+      - name: Check, with a dummy key (no model is called)
+        run: |
+          sed -i.bak 's/^DEEPSEEK_API_KEY=.*/DEEPSEEK_API_KEY=ci-dummy-not-a-key/' .env && rm .env.bak
+          uv run scripts/check.py
+
+      - name: Dashboard answers on localhost
+        run: |
+          uv run scripts/dashboard.py --port 3100 > "$RUNNER_TEMP/dashboard.log" 2>&1 &
+          for i in $(seq 1 90); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:3100/ || true)
+            if [ "$code" = 200 ]; then echo "home page: 200"; break; fi
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/dashboard.log"
+          [ "$code" = 200 ]
+
+      - name: Python tests (Windows)
+        if: runner.os == 'Windows'
+        env:
+          TEST_DATABASE_URL: ${{ steps.postgres.outputs.connection-uri }}
+        run: |
+          TEST_DATABASE_URL= uv run python -m pytest -q
+          uv run python -m pytest -q
+
+      - name: Stop the dashboard
+        if: always()
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then taskkill //F //IM node.exe || true; else pkill -f "next dev" || true; fi

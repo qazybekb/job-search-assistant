@@ -1,0 +1,38 @@
+# Your resumes. One is enough; add as many as you like.
+#
+# For each resume:
+#   name          a short name, shown on the dashboard and given to the model.
+#                 Letters, digits, spaces and _ - . & + ( ) ' are fine.
+#   file          the PDF, inside this profile folder (put it in resumes/)
+#   description   one sentence: who this resume presents you as
+#   target_roles  job titles this resume is meant for
+#
+# The model picks the best resume for each job from these descriptions and
+# target roles, so make them different from each other.
+# The two PDFs here belong to a fictional person: replace them with yours.
+
+resumes:
+  - name: Data_Analyst
+    file: resumes/Data_Analyst.pdf
+    description: Data analyst building reports, dashboards and analyses with SQL and Python
+    target_roles:
+      - Data Analyst
+      - Reporting Analyst
+      - BI Analyst
+      - Analytics Analyst
+
+  - name: Business_Analyst
+    file: resumes/Business_Analyst.pdf
+    description: Business analyst turning business needs into requirements and process improvements
+    target_roles:
+      - Business Analyst
+      - Business Systems Analyst
+      - Operations Analyst
+
+# Resumes that should not both be queued at the same company in one run.
+one_per_company_groups:
+  - [Data_Analyst, Business_Analyst]
+
+# Names of resumes you used before and removed from the list above. Jobs
+# already saved with them keep showing on the dashboard.
+retired_resumes: []

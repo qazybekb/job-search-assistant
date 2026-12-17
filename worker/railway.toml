@@ -1,0 +1,8 @@
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "worker/Dockerfile"
+watchPatterns = ["agent/**", "db/**", "config/**", "profile/**"]
+
+[deploy]
+cronSchedule = "0 8,20 * * *"
+restartPolicyType = "NEVER"

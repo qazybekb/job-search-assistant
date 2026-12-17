@@ -1,0 +1,29 @@
+# Your answers to common screening questions (profile/screening_answers.yaml,
+# never shared). Answer each one yourself. Nothing here is guessed: a key left
+# empty is "unset", and the apply tool will not prepare a form whose required
+# questions need it.
+
+# Needed for every application.
+authorized_to_work:      # Yes / No: legally authorized to work in the US now.
+                         # Only questions about the US use it; a question
+                         # about any other country is always asked.
+require_sponsorship:     # Yes / No: need visa sponsorship now or in future.
+                         # The search reads the same answer: with Yes, jobs
+                         # that say they do not sponsor are skipped.
+
+# Asked by many forms.
+salary_expectation:      # the text you want on forms, e.g. a range
+start_date:
+notice_period:
+willing_to_relocate:     # Yes / No
+hybrid_onsite:           # Yes / No: willing to work on site or hybrid
+in_person_availability:  # Yes / No
+years_experience:
+how_did_you_hear:        # e.g. Company website
+
+# Optional self-identification. Leave empty to answer "decline to answer".
+gender:
+hispanic_latino:
+race_ethnicity:
+veteran_status:
+disability_status:

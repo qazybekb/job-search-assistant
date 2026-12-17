@@ -1,0 +1,102 @@
+# Company career pages to read directly, and companies to skip.
+#
+# The easy way to fill this file:
+#   uv run scripts/companies.py suggest            starter lists of companies, by field
+#   uv run scripts/companies.py add "Duolingo"     add one company by name, or paste
+#                                                  the address of its career page
+#   uv run scripts/companies.py list               what is in this file now
+#
+# By hand: each list holds the name a company uses in its career page address.
+#   Greenhouse   https://job-boards.greenhouse.io/<name>     -> greenhouse
+#   Ashby        https://jobs.ashbyhq.com/<name>             -> ashby
+#   Lever        https://jobs.lever.co/<name>                -> lever
+#   SmartRecruiters  https://jobs.smartrecruiters.com/<Name> -> smartrecruiters
+#   Rippling     https://ats.rippling.com/<name>/jobs        -> rippling
+#   Recruitee    https://<name>.recruitee.com                -> recruitee
+#   Workable     https://apply.workable.com/<name>           -> workable
+#   Teamtailor   https://<name>.teamtailor.com               -> teamtailor
+#   Pinpoint     https://<name>.pinpointhq.com               -> pinpoint
+#   Oracle, Workday and Personio need the extra details shown below.
+# A name that does not work shows up as a failed board in the run log; remove
+# it then.
+#
+# These are examples for a first practice run: a few companies from different
+# fields, many with jobs on site, that each read in a second or two. Replace
+# them with companies you care about.
+
+greenhouse:
+  - stripe              # payments (technology)
+  - onemedical          # doctors' offices
+  - oscar               # health insurance
+  - thebrattlegroup     # economic consulting
+  - thenewyorktimes     # news and media
+  - sweetgreen          # restaurants
+  - formlabs            # 3D printers (manufacturing)
+
+ashby:
+  - ramp                # business finance
+
+lever:
+  - masterycharter      # charter schools
+
+smartrecruiters: []
+
+rippling: []
+
+recruitee: []
+
+workable: []
+
+# Teamtailor: the name, or the whole address when a company uses its own,
+# like career.teamtailor.com
+teamtailor: []
+
+# Pinpoint: the name, or the whole address when a company uses its own.
+# For example Herr's (snack foods, jobs on site) at https://herrs.pinpointhq.com;
+# delete the # to use it:
+pinpoint:
+  # - herrs
+
+# Oracle: from an address like
+#   https://eimy.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs
+# write the start of the address and the site name after "sites/". Each new
+# job needs one more request, so a large site takes a few minutes.
+oracle:
+  # - eimy.fa.us6.oraclecloud.com/CX_1
+
+# Workday: from https://<company>.<wd>.myworkdayjobs.com/<site>
+# Many Workday sites show a "checking your browser" page to programs, so this
+# tool cannot read them: each gets one request per run, is recorded as failed,
+# and is tried again next run. The ones that answer are read gently, one
+# request a second, and at most 40 new jobs per site in a run (the rest come
+# in later runs). A large one takes a few minutes. For example Capital One
+# (about 2,000 jobs, two and a half minutes in December 2026); delete the # to
+# use it:
+workday:
+  # - {company: capitalone, wd: wd12, site: Capital_One}
+
+# Personio: from https://<slug>.jobs.<domain>
+# personio:
+#   - {slug: personio, domain: personio.de}
+personio: []
+
+# Companies you never want to see, in any list or job site (any case).
+skip_companies: []
+
+# The most jobs queued per company in one run, by company size.
+most_per_company:
+  large: 10
+  mid: 5
+  small: 3
+
+# How many jobs at the same company may use the same resume, within
+# queue_window_days (search.yaml). With one resume, this is how many jobs per
+# company you are shown in that time (never more than most_per_company).
+# Further jobs are held, with this setting named as the reason.
+same_resume_per_company: 3
+
+# A company's size, when the default guess (from the kind of career page and
+# how many jobs it posts) is wrong. large, mid or small.
+company_sizes:
+  stripe: large
+  thenewyorktimes: large

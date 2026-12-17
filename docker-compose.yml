@@ -1,0 +1,25 @@
+# The database for auto-apply, for people who have Docker.
+# scripts/setup.py starts it with:  docker compose up -d db
+# It listens only on this computer (127.0.0.1), on port 5433 so it does not
+# clash with another Postgres on the usual port 5432. The password only
+# matters on this computer: the port is not reachable from outside.
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: auto_apply
+      POSTGRES_PASSWORD: auto_apply
+      POSTGRES_DB: auto_apply
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - auto_apply_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U auto_apply -d auto_apply"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+volumes:
+  auto_apply_db:

@@ -1,0 +1,145 @@
+# Canonical skills with regex aliases for NLP matching.
+# The extractor wraps every alias as (?<![a-z0-9])(?:ALIAS)s?(?![a-z0-9]) and
+# matches case-insensitively on lowercased text, so aliases must be written as
+# whole words or phrases: an optional plural "s" is appended automatically,
+# but word stems must list their endings explicitly (e.g. orchestrat*,
+# containerization, mentoring, data modeling). Do not rely on \b here.
+
+skills:
+  # --- Programming Languages ---
+  python:
+    aliases: ["python", "py3", "cpython"]
+  sql:
+    aliases: ["sql", "t-sql", "tsql", "plpgsql", "pl/pgsql"]
+  r:
+    # (?!&) keeps "R&D" from counting as the R language.
+    aliases: ["r(?!&)", "r-lang", "rstudio"]
+  java:
+    aliases: ["java(?!script)"]
+  scala:
+    aliases: ["scala"]
+  javascript:
+    aliases: ["javascript", "js", "typescript", "ts"]
+  go:
+    # Bare "go" is removed (false positives like "go live", "go-to-market");
+    # keep "golang" and explicit multi-word forms only.
+    aliases: ["golang", "go lang(?:uage)?", "go programming"]
+  rust:
+    aliases: ["rust"]
+  c_cpp:
+    # Bare "c" is removed (false positives like "Series C", "C-suite").
+    aliases: ["c\\+\\+", "cpp"]
+  bash:
+    aliases: ["bash", "shell", "zsh"]
+
+  # --- ML Frameworks ---
+  pytorch:
+    aliases: ["pytorch", "torch"]
+  tensorflow:
+    aliases: ["tensorflow", "tf", "keras"]
+  scikit_learn:
+    aliases: ["scikit.?learn", "sklearn"]
+  huggingface:
+    aliases: ["hugging.?face", "transformers"]
+  langchain:
+    aliases: ["langchain", "langgraph"]
+  xgboost:
+    aliases: ["xgboost", "lightgbm", "catboost", "gradient.?boost"]
+  jax:
+    aliases: ["jax", "flax"]
+  onnx:
+    aliases: ["onnx", "tensorrt"]
+
+  # --- ML Concepts ---
+  nlp:
+    aliases: ["nlp", "natural language", "text mining", "text classification", "sentiment analysis"]
+  computer_vision:
+    aliases: ["computer vision", "opencv", "image recognition", "object detection", "image classification"]
+  llm:
+    aliases: ["llm", "large language model", "gpt", "chatgpt", "foundation model", "generative ai", "gen.?ai"]
+  rag:
+    aliases: ["rag", "retrieval.?augmented", "vector search", "vector db"]
+  deep_learning:
+    aliases: ["deep learning", "neural network", "dnn", "cnn", "rnn", "lstm"]
+  reinforcement_learning:
+    aliases: ["reinforcement learning", "rl", "reward model"]
+  recommender_systems:
+    aliases: ["recommender", "recommendation system", "collaborative filtering"]
+  ab_testing:
+    aliases: ["a/b test", "ab test", "experimentation", "hypothesis test", "causal inference"]
+  mlops:
+    aliases: ["mlops", "ml ops", "model deployment", "model serving", "model monitoring"]
+  feature_engineering:
+    aliases: ["feature engineering", "feature store", "feature pipeline"]
+  time_series:
+    aliases: ["time series", "forecasting", "arima", "prophet"]
+
+  # --- Data Engineering ---
+  spark:
+    aliases: ["spark", "pyspark", "databricks"]
+  airflow:
+    aliases: ["airflow", "dag", "orchestrat(?:e|es|ed|ion|ions|ing|or|ors)"]
+  kafka:
+    aliases: ["kafka", "confluent", "event stream"]
+  dbt:
+    aliases: ["dbt", "data build tool"]
+  etl:
+    aliases: ["etl", "elt", "data pipeline", "data ingestion"]
+  pandas:
+    aliases: ["pandas", "polars", "dask"]
+  data_modeling:
+    aliases: ["data model(?:l?ing)?", "dimensional model(?:l?ing)?", "star schema", "snowflake schema", "data warehouse"]
+
+  # --- Cloud & Infrastructure ---
+  aws:
+    aliases: ["aws", "amazon web services", "sagemaker", "s3", "redshift", "emr", "lambda"]
+  gcp:
+    aliases: ["gcp", "google cloud", "bigquery", "vertex", "dataflow", "dataproc"]
+  azure:
+    aliases: ["azure", "microsoft cloud", "synapse", "azure ml"]
+  docker:
+    aliases: ["docker", "container(?:i[sz]ation|i[sz]ed)?"]
+  kubernetes:
+    aliases: ["kubernetes", "k8s", "eks", "gke", "aks"]
+  terraform:
+    aliases: ["terraform", "infrastructure as code", "iac", "pulumi"]
+  ci_cd:
+    aliases: ["ci/cd", "cicd", "github actions", "jenkins", "gitlab ci"]
+
+  # --- BI & Analytics ---
+  tableau:
+    aliases: ["tableau"]
+  power_bi:
+    aliases: ["power.?bi", "pbi"]
+  looker:
+    aliases: ["looker"]
+  analytics:
+    aliases: ["analytics", "business intelligence", "bi(?!-)", "data visualization", "dashboarding"]
+
+  # --- Databases ---
+  postgresql:
+    aliases: ["postgres", "postgresql"]
+  mysql:
+    aliases: ["mysql", "mariadb"]
+  mongodb:
+    aliases: ["mongo", "mongodb", "nosql"]
+  redis:
+    aliases: ["redis", "memcached"]
+  elasticsearch:
+    aliases: ["elasticsearch", "opensearch", "elastic"]
+  snowflake_db:
+    aliases: ["snowflake"]
+  vector_db:
+    aliases: ["pinecone", "weaviate", "milvus", "chroma", "qdrant", "pgvector"]
+
+  # --- Soft Skills / Domain ---
+  stakeholder_management:
+    aliases: ["stakeholder", "cross.?functional", "executive presentation"]
+  project_management:
+    aliases: ["project management", "program management", "tpm", "agile", "scrum", "jira"]
+  technical_leadership:
+    aliases: ["tech lead", "technical leader", "staff engineer", "principal engineer", "architect"]
+  communication:
+    aliases: ["communication", "presentation", "documentation"]
+  mentoring:
+    aliases: ["mentor(?:ing|ship)?", "coaching"]

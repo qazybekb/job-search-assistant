@@ -1,0 +1,128 @@
+# Regex patterns mapping form questions to answer keys.
+# Each entry: [regex_pattern, answer_key]
+# Order matters -- first match wins. Matched case-insensitively.
+
+patterns:
+  # Legal agreements: always left for the user to answer (checked first).
+  - ["\\barbitration\\b", "legal_agreement"]
+  - ["non[- ]?(compete|solicit|disclosure)", "legal_agreement"]
+  - ["background\\s+check", "legal_agreement"]
+  - ["\\bi\\s+(hereby\\s+)?(certify|attest|affirm)", "legal_agreement"]
+  - ["(acknowledge|agree|consent)\\b.*\\b(policy|terms|notice|agreement|privacy)", "legal_agreement"]
+  - ["(policy|terms|notice|agreement|privacy)\\b.*\\b(acknowledge|agree|consent)", "legal_agreement"]
+
+  # Legal / preferred name (most specific first)
+  - ["legal\\s+last\\s+name", "legal_last_name"]
+  - ["legal\\s+first\\s+name", "legal_first_name"]
+  - ["legal\\s+full\\s+name", "legal_name"]
+  - ["legal\\s+name", "legal_name"]
+  - ["preferred\\s+(first\\s+)?name", "preferred_name"]
+
+  # Why interested / why this company
+  - ["why\\s+\\w+\\s*\\?", "why_company"]
+  - ["why\\s+(are\\s+you\\s+interested|do\\s+you\\s+want|this\\s+(company|role|position))", "why_company"]
+  - ["what\\s+interests?\\s+you", "why_company"]
+  - ["what\\s+excites?\\s+you", "why_company"]
+  - ["cover\\s+letter", "cover_letter"]
+
+  # LinkedIn / GitHub / URLs
+  - ["linkedin", "linkedin_url"]
+  - ["github", "github_url"]
+  - ["portfolio|personal\\s+(site|website|page)", "portfolio_url"]
+  - ["website\\s*(url)?$", "website_url"]
+
+  # Work authorization
+  - ["(legally\\s+)?authoriz(ed|ation)\\s+to\\s+work", "authorized_to_work"]
+  - ["(now\\s+or\\s+in\\s+the\\s+future|future).*sponsorship", "require_sponsorship"]
+  - ["sponsorship.*(now\\s+or\\s+in\\s+the\\s+future|future)", "require_sponsorship"]
+  - ["(require|need).*sponsorship", "require_sponsorship"]
+  - ["requir\\w+.*\\bsponsor\\b", "require_sponsorship"]
+  - ["visa\\s+sponsorship", "require_sponsorship"]
+  - ["immigration\\s+sponsorship", "require_sponsorship"]
+
+  # Location / relocation
+  - ["(willing|open)\\s+to\\s+relocat", "willing_to_relocate"]
+  - ["open\\s+to\\s+working\\s+in[- ]person", "in_person_availability"]
+  - ["(in[- ]person|on[- ]?site|office).*(\\d+%|percent)", "in_person_availability"]
+  - ["(in[- ]person|on[- ]?site|office)\\s*(availability|work|days)", "in_person_availability"]
+  - ["comfortable\\s+(working\\s+)?(in[- ]person|on[- ]?site)", "in_person_availability"]
+  - ["^(?!.*\\binterview).*\\b(hybrid|on[- ]?site)", "hybrid_onsite"]
+  - ["^country\\s*:?$", "country"]
+  - ["country\\s+of\\s+residence", "country"]
+  - ["(what|which)\\s+country\\b.*(based in|live in|reside)", "country"]
+  - ["address.*working|plan\\s+on\\s+working", "work_address"]
+
+  # Start date / availability
+  - ["(start|available)\\s*date", "start_date"]
+  - ["when\\s+(can|could|would)\\s+you\\s+(want\\s+to\\s+)?start", "start_date"]
+  - ["(earliest|soonest).*(start|begin|working)", "start_date"]
+  - ["notice\\s+period", "notice_period"]
+  - ["deadline.*timeline|timeline.*deadline", "deadlines"]
+
+  # Experience
+  # Total experience only; skill-specific "N years with X" must not match.
+  - ["how\\s+many\\s+years?\\s+of\\s+(professional\\s+|work\\s+|total\\s+)?experience\\s+do\\s+you\\s+have\\s*\\??\\s*$", "years_experience"]
+  - ["years?\\s+of\\s+experience\\s*:?\\s*$", "years_experience"]
+  - ["(which\\s+)?company\\s+(do\\s+)?you\\s+work\\s+(at|for)", "current_employer"]
+  - ["current\\s+(employer|company|organization)", "current_employer"]
+  - ["current\\s+(job\\s+)?title", "current_title"]
+  - ["most\\s+recent\\s+(employer|company|organization)", "current_employer"]
+
+  # Education: which school, not employment/enrollment in one.
+  - ["(what|which)\\s+(\\w+\\s+){0,2}(university|college|school)\\b(?!\\s+major)", "university"]
+  - ["(university|college|school)\\s+name", "university"]
+  - ["name\\s+of\\s+(your|the)\\s+(university|college|school)", "university"]
+  - ["^(university|college|school)\\s*:?$", "university"]
+  - ["(?<!what )\\bdegree\\b", "degree"]
+  - ["field\\s+of\\s+study", "degree"]
+  - ["(your|what\\s+(is|was)\\s+your)\\s+((college|university)\\s+)?major\\b|^major\\s*[:?]?$|\\bmajor\\s*(/|or)\\s*field", "degree"]
+  - ["graduat(ion|e)\\s+(year|date)", "graduation_year"]
+  - ["gpa|grade\\s+point", "gpa"]
+
+  # Salary
+  - ["salary\\s+(expectation|requirement|range)", "salary_expectation"]
+  - ["(desired|expected)\\s+(compensation|salary|pay)", "desired_compensation"]
+  - ["compensation\\s+expectation", "desired_compensation"]
+
+  # Interview / application history
+  - ["(ever|previously|before)\\s+(interview|applied|spoken)", "previous_interview"]
+  - ["interview(ed)?\\s+.*before", "previous_interview"]
+  - ["(applied|interview)\\s+(before|previously|in\\s+the\\s+past)", "previous_interview"]
+  - ["applied.*last\\s+\\d+\\s+months?", "recent_applications"]
+  - ["(recent|other)\\s+applications?", "recent_applications"]
+  - ["\\breferr(al|ed)\\b", "referral"]
+  - ["how\\s+did\\s+you\\s+(hear|learn|find)", "how_did_you_hear"]
+
+  # EEO / demographics (optional). Pronouns before gender: "Gender Pronouns"
+  # asks for pronouns. Accommodation requests are not disability status.
+  - ["pronoun", "pronouns"]
+  - ["\\bgender\\b", "gender"]
+  - ["hispanic|latino", "hispanic_latino"]
+  - ["\\brace\\b|ethnicity", "race_ethnicity"]
+  - ["veteran", "veteran_status"]
+  - ["^(?!.*accommodat).*\\bdisability\\b", "disability_status"]
+
+  # Role-specific
+  - ["data\\s+model", "data_model_description"]
+  - ["testing.*documentation|documentation.*testing", "testing_documentation"]
+  - ["(testing|materialization).*model|model.*(testing|materialization)", "testing_documentation"]
+  - ["(name\\s+)?pronunciation", "name_pronunciation"]
+
+  # AI policy
+  - ["ai\\s+policy", "ai_policy"]
+
+  # Catch-all
+  - ["additional\\s+information", "additional_info"]
+
+# Spelling variation maps for fuzzy option matching
+option_equivalences:
+  "yes": ["yes", "yes, i do", "i agree", "i consent", "i accept", "i confirm", "i acknowledge"]
+  "no": ["no", "no, i do not", "i disagree", "i decline", "none", "n/a"]
+  "authorized": ["authorized", "eligible", "legally authorized", "am authorized", "yes, i am"]
+  "bachelor": ["bachelor", "ba/bs", "4-year degree", "undergraduate", "bachelor's degree", "bachelor's"]
+  "master": ["master", "ms/ma", "graduate degree", "master's degree", "master's"]
+  "phd": ["phd", "doctorate", "doctoral", "ph.d"]
+  "united states": ["united states", "united states of america", "usa", "u.s.", "u.s.a.", "us"]
+  "decline": ["decline", "decline to self-identify", "decline to self identify", "prefer not to say",
+              "prefer not to answer", "i don't wish to answer", "i do not wish to answer",
+              "i don't want to answer", "choose not to disclose", "i choose not to disclose"]

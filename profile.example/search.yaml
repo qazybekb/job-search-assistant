@@ -1,0 +1,157 @@
+# What to search for, where, and how to filter.
+#
+# This is the example for a fictional person, Jordan Example, a junior data
+# and business analyst in the United States. Change every part to fit you,
+# or type /setup in Claude Code and answer its questions.
+#
+# Rules for this file: a line "name: value" sets something. A list is one
+# entry per line, each starting with "- ". Keep the spaces at the start of
+# lines as they are. Lines starting with # are notes and are ignored.
+# Check your changes with:  uv run scripts/check.py
+
+# ---------------------------------------------------------------------------
+# What and where
+# ---------------------------------------------------------------------------
+
+# Job titles to search for on the job sites below. Also used to score how
+# close a job's title is to what you want. Required.
+search_words:
+  - Data Analyst
+  - Business Analyst
+  - Reporting Analyst
+
+# Where to search on the job sites. Required when job_sites is not empty.
+location: United States
+
+# The job sites to search with your search_words. Each one covers many companies.
+#   indeed      every kind of job, on site and remote, in many countries
+#   himalayas   remote jobs, worldwide; mostly technology, data and marketing
+#   workable    all the companies that use Workable for their career page
+#   jobicy      remote jobs; mostly technology, data and marketing
+#   arbeitnow   mostly jobs in Europe, many in Germany; add it if you search there
+#   nhs_jobs    the NHS in England and Wales: health jobs on site, also finance,
+#               data and office jobs. Titles use NHS words ("Staff Nurse",
+#               "Information Analyst"), so add those to search_words. It shows
+#               only the start of each description. Only with indeed_country UK.
+#   nyc_jobs    jobs with the City of New York government, on site: offices,
+#               health, engineering, social work and more, but far fewer new
+#               jobs a week than indeed. Only with indeed_country USA, and a
+#               location in New York City (or just the country).
+# Also possible: google, glassdoor, zip_recruiter, bayt, naukri, bdjobs. In
+# December 2026 none of them returned any jobs.
+# Write "job_sites: []" to search only the companies in companies.yaml.
+job_sites:
+  - indeed
+  - himalayas
+  - workable
+  - jobicy
+
+# Indeed's name for your country: USA, UK, Canada, Germany, India, ...
+# himalayas and jobicy use it too, for the remote jobs open to your country.
+indeed_country: USA
+
+# Only jobs posted in the last this many hours (job sites only).
+hours_old: 72
+
+# How many jobs to fetch per search word and site.
+results_per_search: 20
+
+# Countries you would work in, as two-letter codes (US, GB, CA, DE, IN, ...).
+# A job whose location names only other countries is skipped for free.
+# Remote jobs and jobs with no clear country are kept. Leave empty for no rule.
+countries:
+  - US
+
+# Jobs on site only in these cities, states or provinces; delete the # to use
+# it. Remote jobs, and jobs whose place is missing or unclear, are always kept.
+# A state code counts only in capitals (NJ, IL, ON). "New York" means the city
+# and the state; "New York City" means the city only. This example keeps New
+# York City and all of New Jersey:
+# only_places: [New York City, NJ]
+
+# Countries and regions that score higher. Default: the countries above.
+# Regions: EUROPE, EMEA, APAC, LATAM, MIDDLE_EAST.
+# preferred_countries: [US, CA]
+# preferred_regions: []
+
+# ---------------------------------------------------------------------------
+# What the language model is told about you (it decides which jobs fit)
+# ---------------------------------------------------------------------------
+
+# One sentence about you, starting with "a". The model reads it as
+# "You classify jobs for <this>."
+candidate_summary: a junior analyst with two years of data analysis, reporting and business analysis experience
+
+# Jobs you want. One line each.
+jobs_i_want:
+  - Data analyst, business analyst, reporting and business intelligence roles at junior or mid level
+  - Analytics roles in any industry where SQL, spreadsheets and dashboards are the main tools
+
+# Jobs you do not want. One line each.
+jobs_i_do_not_want:
+  - Senior, lead, manager or director roles that need five or more years of experience
+  - Software engineering, data engineering or machine learning engineering roles
+  - Sales, recruiting, nursing and other roles outside data and business analysis
+  - Roles requiring a language other than English, or a security clearance
+
+# Your field in a few words. Used only by the optional judge ranker.
+field: data or analytics
+
+# ---------------------------------------------------------------------------
+# Free filters (run before the model, so they cost nothing)
+# ---------------------------------------------------------------------------
+
+# Skip jobs whose title has any of these words or phrases (any case, whole
+# words; a word ending in * matches words that start with it, like analy*).
+# "unless_title_has" keeps the job when the title also has one of
+# those words. "reason" is shown on the dashboard's rejected list.
+skip_titles:
+  - words: [senior, sr, staff, principal, lead, director, head of, vice president, vp]
+    reason: too senior
+  - words: [software engineer, developer, devops, site reliability]
+    unless_title_has: [data, analytics, analyst]
+    reason: software engineering role
+  - words: [sales representative, account executive, recruiter, nurse, driver, cashier]
+    reason: different field
+
+# A job that comes without a description is kept only if its title has one
+# of these words. Delete this part to send such jobs to the model anyway.
+no_description:
+  words: [analyst, analytics, data, reporting, insights, business intelligence, bi]
+  reason: no description and the title is not about data or analysis
+
+# Languages you can work in. A job that requires another language is skipped.
+languages_i_speak:
+  - English
+
+# Skip jobs that need an active security clearance.
+skip_jobs_needing_security_clearance: true
+
+# Skip jobs that need a professional licence (CPA, nursing, medical, bar, PE).
+# Set to false if you hold one of these.
+skip_jobs_needing_a_licence: true
+
+# Skills used to score how well a job matches your resume. Leave this out to
+# use the built-in list (technology, data and analytics). For other fields,
+# list your own, one per line (uv run scripts/check.py warns when your
+# resumes have hardly any of the built-in skills), for example:
+# skills:
+#   - patient care
+#   - budgeting
+#   - social media marketing
+
+# ---------------------------------------------------------------------------
+# Limits
+# ---------------------------------------------------------------------------
+
+# The most jobs sent to the language model in one run. Each costs at most
+# about $0.0002 off-peak and $0.0004 at peak (see the README, "Cost"). Jobs over the limit wait
+# for the next run; boards share the limit fairly. Write "unlimited" for no
+# limit. Check what a run would cost with:  uv run scripts/search.py --dry-run
+max_jobs_to_model_per_run: 300
+
+# The most jobs added to your review list in one run.
+max_queued_per_run: 100
+
+# Jobs found longer ago than this many days are held instead of queued.
+queue_window_days: 30
